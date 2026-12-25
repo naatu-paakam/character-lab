@@ -94,6 +94,19 @@ function Archive({ title, intro, figures }: { title: string; intro: string; figu
   );
 }
 
+const rosterAlt: Record<string, string> = {
+  prahlada: 'Prahlada character study, boy-king after Narasimha, ember and gold miniature style',
+  ashwatthama: 'Ashwatthama character study, commander with forehead gem after Kurukshetra',
+  parashurama: 'Parashurama character study, axe at rest after the axe',
+  hanuman: 'Hanuman character study with banner, after Rama',
+  mahabali: 'Mahabali character study, golden exile king after Vamana',
+  markandeya: 'Markandeya character study, boy facing death',
+  jambavan: 'Jambavan character study, ancient bear witness on the shore',
+  nachiketa: 'Nachiketa character study at Death’s door',
+  parikshit: 'Parikshit character study listening on the Ganga bank',
+  ramanujan: 'Ramanujan character design sheet: schoolboy, port clerk with slate, Cambridge fellow',
+};
+
 function Home() {
   const motifChips = ['the gem', 'the axe', 'seven-day countdown', 'exile king', 'the slate', 'stone observatory', 'plant pulse', 'scattered light', 'photons in chorus', 'the rocket'];
   const method = [
@@ -105,27 +118,48 @@ function Home() {
   const nextInLab = modernFigures.filter((f) => f.status === 'proposed');
   return (
     <main className="mx-auto max-w-6xl px-5 py-8">
-      {/* Hero: the lab itself, not one figure */}
+      {/* Hero: art first, lab-wide roster wall (artist portfolio research: work large in first screen) */}
       <section className="overflow-hidden rounded-3xl bg-slateblack text-paper">
-        <div className="p-7 md:p-12">
-          <p className="kicker !text-marigold">Character Lab · For illustrators, concept &amp; game artists</p>
-          <h1 className="mt-4 text-5xl font-bold leading-[0.95] md:text-7xl">Stories after<br />the famous moment.</h1>
-          <p className="mt-5 max-w-3xl text-xl leading-relaxed">
-            Indian myth and modern science figures redesigned as characters: silhouette, motif, palette, props, ability kit
-            and a signature set piece — then a drawing challenge with the critique left in.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link className="btn btn-alt" to="/challenge/">Draw this week</Link>
-            <Link className="btn !bg-paper !text-ink" to="/myth/">Browse the lab</Link>
+        <div className="grid gap-0 lg:grid-cols-5">
+          <div className="p-7 md:p-10 lg:col-span-2">
+            <p className="kicker !text-marigold">Character Lab · For illustrators, concept &amp; game artists</p>
+            <h1 className="mt-4 text-5xl font-bold leading-[0.95] md:text-6xl">Stories after the famous moment.</h1>
+            <p className="mt-5 text-xl leading-relaxed">
+              Indian myth and modern science figures, redesigned as drawable characters — silhouette, motif, palette,
+              props, ability kit, set piece. Then we draw them, flaws and all.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link className="btn btn-alt" to="/challenge/">Draw this week</Link>
+              <a className="btn !bg-paper !text-ink" href="#roster">Browse roster</a>
+            </div>
+            <ul aria-label="Motifs in the lab" className="mt-7 flex flex-wrap gap-2">
+              {motifChips.map((m) => (
+                <li key={m} className="rounded-full border border-paper/40 px-3 py-1 font-sans text-sm">{m}</li>
+              ))}
+            </ul>
           </div>
-          <ul aria-label="Motifs in the lab" className="mt-8 flex flex-wrap gap-2">
-            {motifChips.map((m) => (
-              <li key={m} className="rounded-full border border-paper/40 px-3 py-1 font-sans text-sm">{m}</li>
+          <div className="grid grid-cols-3 gap-1 bg-slateblack p-1 sm:grid-cols-5 lg:col-span-3" aria-label="Character roster wall">
+            {[...mythFigures, modernFigures[0]].map((f, i) => (
+              <a
+                key={f.slug}
+                href={f.series === 'myth' ? `/myth/${f.slug}/` : `/modern-india/${f.slug}/`}
+                className="group relative block overflow-hidden rounded-xl focus:outline-none focus:ring-4 focus:ring-marigold"
+              >
+                <img
+                  src={`/images/roster/${f.slug}.webp`}
+                  alt={rosterAlt[f.slug]}
+                  width={400}
+                  height={500}
+                  loading={i < 5 ? 'eager' : 'lazy'}
+                  className="aspect-[4/5] h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                />
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-2 pb-2 pt-8 font-sans text-xs font-bold uppercase tracking-wider text-paper">
+                  {f.name}
+                  <span className="block text-[10px] font-normal normal-case tracking-normal text-paper/80">{f.motif}</span>
+                </span>
+              </a>
             ))}
-          </ul>
-          <p className="mt-6 font-sans text-sm uppercase tracking-widest text-paper/70">
-            Prahlada · Ashwatthama · Parashurama · Hanuman · Mahabali · Markandeya · Jambavan · Nachiketa · Parikshit · Ramanujan · …
-          </p>
+          </div>
         </div>
         <div className="grid grid-cols-4 gap-0" aria-hidden="true">
           <div className="h-3 bg-redink" /><div className="h-3 bg-marigold" /><div className="h-3 bg-harbour" /><div className="h-3 bg-paper" />
@@ -170,19 +204,46 @@ function Home() {
       </section>
 
       {/* Myth roster / select screen */}
-      <section className="mt-12">
+      <section id="roster" className="mt-12 scroll-mt-24">
         <p className="kicker">Phase 1 · Select your character</p>
         <h2 className="mt-1 text-4xl font-bold">The Myth roster</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {mythFigures.map((f) => (
-            <a key={f.slug} href={`/myth/${f.slug}/`} className="card block text-ink no-underline transition hover:-translate-y-0.5 hover:border-redink">
-              <p className="kicker">{f.number} · {f.era}</p>
-              <h3 className="mt-1 text-3xl font-bold">{f.name}</h3>
-              <p className="italic text-stone">{f.subtitle}</p>
-              <p className="mt-2 leading-relaxed">{f.hook}</p>
-              <span className="mt-3 inline-block rounded-full bg-ink px-3 py-1 font-sans text-xs font-bold uppercase tracking-widest text-paper">{f.motif}</span>
-              <span className="mt-3 block font-sans text-sm font-bold text-redink">Open full story →</span>
+            <a key={f.slug} href={`/myth/${f.slug}/`} className="group block overflow-hidden rounded-2xl border border-line bg-cream text-ink no-underline shadow-sm transition hover:-translate-y-1 hover:border-redink hover:shadow-md focus:outline-none focus:ring-4 focus:ring-marigold">
+              <img src={`/images/roster/${f.slug}.webp`} alt={rosterAlt[f.slug]} width={800} height={600} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-[1.03]" />
+              <span className="block p-5">
+                <span className="kicker">{f.number} · {f.era}</span>
+                <span className="mt-1 block text-3xl font-bold">{f.name}</span>
+                <span className="block italic text-stone">{f.subtitle}</span>
+                <span className="mt-2 block leading-relaxed">{f.hook}</span>
+                <span className="mt-3 inline-block rounded-full bg-ink px-3 py-1 font-sans text-xs font-bold uppercase tracking-widest text-paper">{f.motif}</span>
+                <span className="mt-3 block font-sans text-sm font-bold text-redink">Open full story →</span>
+              </span>
             </a>
+          ))}
+        </div>
+      </section>
+
+      {/* Process strip: thumbnail to final sheet, critique left in */}
+      <section className="mt-12">
+        <p className="kicker">Process, not just finals</p>
+        <h2 className="mt-1 text-4xl font-bold">Thumbnail → silhouette → callouts → sheet</h2>
+        <p className="mt-3 max-w-3xl text-lg leading-relaxed">
+          How the current figure was worked: three thumbnails, one posture held across three weathers, palette and
+          prop callouts, then a six-panel page. Honest critique stays on the page — the forearm reads as a sleeve,
+          the notebook numbers are decoration. That is the sparring material.
+        </p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ['1 · Thumbnail', '/images/ramanujan/challenge-1.webp', 'Three Ramanujan thumbnails: veranda, harbour elbow, notebook relay'],
+            ['2 · Silhouette & posture', '/images/ramanujan/challenge-2.webp', 'Same seated posture as schoolboy, port clerk and Cambridge fellow'],
+            ['3 · Palette & callouts', '/images/ramanujan/character-design.webp', 'Character sheet with props, silhouette and palette callouts'],
+            ['4 · Final page', '/images/ramanujan/challenge-3.webp', 'Six-panel Destinations Without Roads page ending on a school desk'],
+          ].map(([label, src, alt]) => (
+            <figure key={label} className="overflow-hidden rounded-2xl border border-line bg-cream">
+              <img src={src} alt={alt} width={800} height={600} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+              <figcaption className="p-4 font-sans text-sm font-bold uppercase tracking-widest">{label}</figcaption>
+            </figure>
           ))}
         </div>
       </section>

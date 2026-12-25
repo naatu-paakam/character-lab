@@ -5,21 +5,21 @@ test('home is lab-wide and artist-first, Ramanujan as latest only', async ({ pag
   await expect(page.getByRole('heading', { name: /Stories after/ })).toBeVisible();
   await expect(page.getByText(/For illustrators, concept & game artists/)).toBeVisible();
   await expect(page.getByRole('link', { name: 'Draw this week' }).first()).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Browse the lab' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Browse roster' })).toBeVisible();
   await expect(page.getByRole('heading', { name: /How a figure becomes a character/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'The Myth roster' })).toBeVisible();
-  await expect(page.locator('a[href="/myth/prahlada/"]')).toHaveCount(1);
+  await expect(page.locator('a[href="/myth/prahlada/"]')).toHaveCount(2); // hero wall + roster card
   await expect(page.getByText(/Science & Research/).first()).toBeVisible();
   await expect(page.getByText(/Indian Film/).first()).toBeVisible();
   await expect(page.getByText(/December 29, 2026/)).toBeVisible();
   await expect(page.getByText(/January 2, 2027/)).toBeVisible();
   await expect(page.getByText(/Beat it, don.t copy it/)).toBeVisible();
   await expect(page.getByRole('heading', { name: /Built for Hemanth/ })).toBeVisible();
-  const imgs = page.locator('main img');
-  await expect(imgs).toHaveCount(2);
-  for (let i = 0; i < 2; i++) {
-    await expect(imgs.nth(i)).toHaveJSProperty('complete', true);
-  }
+  await expect(page.getByRole('heading', { name: /Thumbnail → silhouette/ })).toBeVisible();
+  const rosterImgs = page.locator('main img[src^="/images/roster/"]');
+  await expect(rosterImgs).toHaveCount(19); // 10 hero wall + 9 roster cards
+  await expect(rosterImgs.first()).toHaveJSProperty('complete', true);
+  await expect(rosterImgs.first()).toHaveAttribute('alt', /Prahlada/);
 });
 
 test('Ramanujan figure page has story, design and outcomes', async ({ page }) => {
