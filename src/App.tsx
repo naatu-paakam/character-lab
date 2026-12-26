@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { alternates, modernFigures, mythFigures, type Figure } from './data';
 import Ramanujan from './Ramanujan';
+import Jobs from './Jobs';
 
 function ScrollManager() {
   const { pathname, hash, key } = useLocation();
@@ -526,6 +527,8 @@ export default function App() {
         <Route path="/upcoming/" element={<Upcoming />} />
         <Route path="/upcoming/sent/" element={<PickSent />} />
         <Route path="/about/" element={<About />} />
+        {/* Private/unlisted: no nav or footer link anywhere — direct link only. */}
+        <Route path="/jobs/" element={<Jobs />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Layout>

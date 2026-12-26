@@ -25,6 +25,20 @@ const OG_IMAGE = `${SITE}/images/ramanujan/character-design.webp`;
 const esc = (s) => String(s ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// Private /jobs/ board: same JSON the React page renders, baked into the
+// prerendered HTML as fallback so the leads are present before JS runs.
+const jobsData = JSON.parse(readFileSync(join(root, 'src/jobs-data.json'), 'utf8'));
+const jobsFallback = `
+<h2>Job leads</h2>
+<ul>
+${jobsData.jobLeads.map((l) => `<li><a href="${esc(l.url)}">${esc(l.title)} — ${esc(l.company)}</a> · ${esc(l.location)}${l.pay ? ` · ${esc(l.pay)}` : ''}${l.deadlineLabel ? ` · Deadline: ${esc(l.deadlineLabel)}` : ''}<br />${esc(l.why)}</li>`).join('\n')}
+</ul>
+<h2>Art deadlines</h2>
+<ul>
+${[...jobsData.artDeadlines].sort((a, b) => a.deadline.localeCompare(b.deadline)).map((d) => `<li><a href="${esc(d.url)}">${esc(d.name)}</a> · Deadline: ${esc(d.deadlineLabel)}<br />${esc(d.detail)}</li>`).join('\n')}
+</ul>
+<p>Last updated ${esc(jobsData.lastUpdated)}.</p>`;
+
 const modern = [
   ['ramanujan', 'Ramanujan, after the slate', 'Do not draw a genius. Draw the cost of seeing: seated triangle, slate rectangle, chalk-blackened elbow. Story, character sheet and Draw This Week outcomes.'],
   ['sawai-jai-singh-ii', 'Sawai Jai Singh II, the city as calculator', 'Giant stone observatory instruments that measure the sky by shadow — Character Lab, Modern India: Science & Research.'],
@@ -48,9 +62,12 @@ const routes = [
   { path: '/upcoming/sent/', title: 'Pick sent — Character Lab', description: 'Your Character Lab pick was received.', heading: 'Pick sent — thank you.', type: 'WebPage' },
   { path: '/upcoming/', title: 'Upcoming figures — Character Lab', description: 'The proposed Modern India roster 02–08 plus alternates. Pick a favourite, suggest a swap.', heading: 'Upcoming figures', type: 'WebPage' },
   { path: '/about/', title: 'About — Character Lab', description: 'A public portfolio built for Hemanth to own: AI-assisted design studies, cited sources, and guardrails for real people and myth variants.', heading: 'A portfolio that grows one figure at a time.', type: 'AboutPage' },
+  // Private/unlisted board for Hemanth: noindex, excluded from sitemap,
+  // disallowed in robots.txt, linked from nowhere on the public site.
+  { path: '/jobs/', title: 'Jobs board — Character Lab', description: 'Private board.', heading: 'Jobs & deadlines.', type: 'WebPage', private: true },
 ];
 
-function page({ path, title, description, heading, type, image }) {
+function page({ path, title, description, heading, type, image, private: isPrivate }) {
   const url = `${SITE}${path}`;
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -62,13 +79,9 @@ function page({ path, title, description, heading, type, image }) {
     isPartOf: { '@type': 'WebSite', name: 'Character Lab', url: `${SITE}/` },
     ...(image ? { image } : {}),
   };
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}" />
+  const headMeta = isPrivate
+    ? `<meta name="robots" content="noindex, nofollow" />`
+    : `<meta name="description" content="${esc(description)}" />
 <link rel="canonical" href="${esc(url)}" />
 <meta property="og:type" content="${type === 'Article' ? 'article' : 'website'}" />
 <meta property="og:site_name" content="Character Lab" />
@@ -76,24 +89,34 @@ function page({ path, title, description, heading, type, image }) {
 <meta property="og:description" content="${esc(description)}" />
 <meta property="og:url" content="${esc(url)}" />
 <meta property="og:image" content="${esc(image || OG_IMAGE)}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="${esc(title)}" />
+<meta name="twitter:description" content="${esc(description)}" />
+<meta name="twitter:image" content="${esc(image || OG_IMAGE)}" />
+<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`;
+  const fallbackBody = isPrivate
+    ? `<p>Private board — fresh job leads and art deadlines, updated weekly.</p>${jobsFallback}`
+    : `<p>${esc(description)}</p>
+<p><a href="/">Home</a> · <a href="/modern-india/">Modern India</a> · <a href="/myth/">Myth archive</a> · <a href="/challenge/">Challenge</a></p>`;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>${esc(title)}</title>
+${headMeta}
 <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
 <meta name="theme-color" content="#26221a" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="${esc(title)}" />
-<meta name="twitter:description" content="${esc(description)}" />
-<meta name="twitter:image" content="${esc(image || OG_IMAGE)}" />
 ${cssTag}
-<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 </head>
 <body>
 <div id="root"><main style="font-family:Georgia,serif;max-width:720px;margin:4rem auto;padding:0 1.5rem">
 <p style="font-family:Arial;letter-spacing:.16em;text-transform:uppercase;color:#b33a2b;font-weight:700;font-size:12px">Character Lab</p>
 <h1>${esc(heading)}</h1>
-<p>${esc(description)}</p>
-<p><a href="/">Home</a> · <a href="/modern-india/">Modern India</a> · <a href="/myth/">Myth archive</a> · <a href="/challenge/">Challenge</a></p>
+${fallbackBody}
 </main></div>
 <form name="character-lab-pick" method="POST" action="/upcoming/sent/" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
 <input type="hidden" name="form-name" value="character-lab-pick" /><input name="bot-field" />
@@ -123,11 +146,11 @@ for (const p of legacy) {
   }
 }
 
-const urls = [...routes.map((r) => r.path), ...legacy];
+const urls = [...routes.filter((r) => !r.private).map((r) => r.path), ...legacy];
 writeFileSync(join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n') +
   `\n</urlset>\n`);
-writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /jobs/\nSitemap: ${SITE}/sitemap.xml\n`);
 
 console.log(`prerender: wrote ${routes.length} routes + sitemap.xml (${urls.length} urls) + robots.txt`);

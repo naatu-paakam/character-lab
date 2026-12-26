@@ -73,6 +73,19 @@ test('challenge and about pages render', async ({ page }) => {
 });
 
 
+test('private jobs board renders leads and deadlines, unlinked from home', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('a[href="/jobs/"]')).toHaveCount(0);
+  await page.goto('/jobs/');
+  await expect(page.getByRole('heading', { name: /Jobs & deadlines/ })).toBeVisible();
+  await expect(page.getByText(/Private board/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Apply this week/ })).toBeVisible();
+  await expect(page.getByText(/Walt Disney Animation Studios/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Contests & open calls/ })).toBeVisible();
+  await expect(page.locator('a[href^="https://www.disneycareers.com/"]')).toHaveCount(1);
+  await expect(page.locator('meta[name="robots"][content="noindex, nofollow"]')).toHaveCount(1);
+});
+
 test('mobile navigation lands at top of page and section', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
