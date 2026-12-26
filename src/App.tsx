@@ -29,7 +29,7 @@ function Layout({ children }: { children: React.ReactNode }) {
       <ScrollManager />
       <header className="sticky top-0 z-10 border-b border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4">
-          <Link to="/" className="font-sans text-lg font-bold tracking-[0.14em] text-ink no-underline">CHARACTER LAB</Link>
+          <Link to="/" className="flex items-center gap-2.5 font-sans text-lg font-bold tracking-[0.14em] text-ink no-underline"><img src="/logo.svg" alt="" width="36" height="36" className="h-9 w-9 rounded-[9px]" />CHARACTER LAB</Link>
           <nav className="flex flex-wrap gap-4 font-sans text-sm">
             {nav.map(([to, label]) => (
               <NavLink key={to} to={to} className={({ isActive }) => isActive ? 'font-bold text-redink no-underline' : 'text-ink no-underline hover:text-redink'}>

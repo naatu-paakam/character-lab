@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Character Lab logo">
+  <rect width="512" height="512" rx="112" fill="#26221a"/>
+  <path d="M392 150a150 150 0 1 0 0 212" fill="none" stroke="#f5ead6" stroke-width="54" stroke-linecap="round"/>
+  <circle cx="256" cy="212" r="58" fill="#e9a13b"/>
+  <path d="M158 392c18-64 54-96 98-96s80 32 98 96z" fill="#f5ead6"/>
+  <circle cx="392" cy="362" r="30" fill="#b33a2b"/>
+  <circle cx="392" cy="150" r="18" fill="#e9a13b"/>
+</svg>
