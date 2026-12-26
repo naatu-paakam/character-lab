@@ -45,6 +45,7 @@ const routes = [
   })),
   { path: '/myth/', title: 'Myth archive — Character Lab', description: 'Nine myth figures after the climax: Prahlada, Ashwatthama, Parashurama, Hanuman, Mahabali, Markandeya, Jambavan, Nachiketa and Parikshit, with full story pages.', heading: 'Myth archive', type: 'CollectionPage' },
   { path: '/challenge/', title: 'Draw This Week: Thumbnail the elbow — Character Lab', description: 'Romi’s three Ramanujan challenge outcomes with honest critique, posting Dec 25 and 29, 2026 and Jan 2, 2027. Hemanth’s outcome slot is open.', heading: 'Beat Romi’s outcomes.', type: 'WebPage' },
+  { path: '/upcoming/sent/', title: 'Pick sent — Character Lab', description: 'Your Character Lab pick was received.', heading: 'Pick sent — thank you.', type: 'WebPage' },
   { path: '/upcoming/', title: 'Upcoming figures — Character Lab', description: 'The proposed Modern India roster 02–08 plus alternates. Pick a favourite, suggest a swap.', heading: 'Upcoming figures', type: 'WebPage' },
   { path: '/about/', title: 'About — Character Lab', description: 'A public portfolio built for Hemanth to own: AI-assisted design studies, cited sources, and guardrails for real people and myth variants.', heading: 'A portfolio that grows one figure at a time.', type: 'AboutPage' },
 ];

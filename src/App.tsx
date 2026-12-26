@@ -422,7 +422,7 @@ function Upcoming() {
           method="POST"
           data-netlify="true"
           data-netlify-honeypot="bot-field"
-          action="/upcoming/?sent=1"
+          action="/upcoming/sent/"
           className="card space-y-4"
         >
           <input type="hidden" name="form-name" value="character-lab-pick" />
@@ -443,6 +443,20 @@ function Upcoming() {
           <button type="submit" className="btn btn-alt">Send pick</button>
         </form>
       </section>
+    </main>
+  );
+}
+
+function PickSent() {
+  return (
+    <main className="mx-auto max-w-4xl px-5 py-16 text-center">
+      <p className="kicker">Character Lab · Pick received</p>
+      <h1 className="mt-2 text-5xl font-bold md:text-6xl">Pick sent — thank you.</h1>
+      <p className="mx-auto mt-5 max-w-2xl text-xl leading-relaxed">It is in the lab notebook now. Hemanth gets a say, and now so did you.</p>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <Link className="btn btn-alt" to="/upcoming/">Back to upcoming figures</Link>
+        <Link className="btn" to="/challenge/">Draw this week</Link>
+      </div>
     </main>
   );
 }
@@ -510,6 +524,7 @@ export default function App() {
         <Route path="/myth/" element={<Archive title="Myth archive" intro="Nine figures after the climax. Every card opens the full preserved story page on this site." figures={mythFigures} />} />
         <Route path="/challenge/" element={<Challenge />} />
         <Route path="/upcoming/" element={<Upcoming />} />
+        <Route path="/upcoming/sent/" element={<PickSent />} />
         <Route path="/about/" element={<About />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
