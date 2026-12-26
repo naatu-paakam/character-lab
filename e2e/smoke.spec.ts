@@ -73,16 +73,34 @@ test('challenge and about pages render', async ({ page }) => {
 });
 
 
-test('private jobs board renders leads and deadlines, unlinked from home', async ({ page }) => {
+test('private jobs board renders leads only, unlinked from home', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('a[href="/jobs/"]')).toHaveCount(0);
+  await expect(page.locator('a[href="/contests/"]')).toHaveCount(0);
   await page.goto('/jobs/');
-  await expect(page.getByRole('heading', { name: /Jobs & deadlines/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Job leads\./ })).toBeVisible();
   await expect(page.getByText(/Private board/)).toBeVisible();
   await expect(page.getByRole('heading', { name: /Apply this week/ })).toBeVisible();
   await expect(page.getByText(/Walt Disney Animation Studios/)).toBeVisible();
-  await expect(page.getByRole('heading', { name: /Contests & open calls/ })).toBeVisible();
   await expect(page.locator('a[href^="https://www.disneycareers.com/"]')).toHaveCount(1);
+  // Contests moved to their own page: no contest section or entries here,
+  // just the private cross-link.
+  await expect(page.getByRole('heading', { name: /Contests & open calls/ })).toHaveCount(0);
+  await expect(page.getByText(/TCG National/)).toHaveCount(0);
+  await expect(page.locator('a[href="/contests/"]')).toHaveCount(1);
+  await expect(page.locator('meta[name="robots"][content="noindex, nofollow"]')).toHaveCount(1);
+});
+
+test('private contests board renders contests only', async ({ page }) => {
+  await page.goto('/contests/');
+  await expect(page.getByRole('heading', { name: /Art contests\./ })).toBeVisible();
+  await expect(page.getByText(/Private board/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Contests & open calls/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /TCG National/ })).toBeVisible();
+  await expect(page.getByText(/World Illustration Awards 2027/)).toBeVisible();
+  // No job leads here, just the private cross-link back.
+  await expect(page.getByText(/Walt Disney Animation Studios/)).toHaveCount(0);
+  await expect(page.locator('a[href="/jobs/"]')).toHaveCount(1);
   await expect(page.locator('meta[name="robots"][content="noindex, nofollow"]')).toHaveCount(1);
 });
 

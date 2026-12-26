@@ -1,7 +1,8 @@
-// Private jobs board data — the ONE file to edit for weekly updates.
+// Private boards data — the ONE file to edit for weekly updates.
 // Edit src/jobs-data.json (add leads/deadlines, bump lastUpdated), then
 // `npm run build` + commit + push; Netlify auto-deploys. The prerender
-// script reads the same JSON, so /jobs/ HTML stays in sync automatically.
+// script reads the same JSON, so /jobs/ (jobLeads) and /contests/
+// (artDeadlines) HTML stay in sync automatically.
 import data from './jobs-data.json';
 
 export interface JobLead {

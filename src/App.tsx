@@ -3,6 +3,7 @@ import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-rout
 import { alternates, modernFigures, mythFigures, type Figure } from './data';
 import Ramanujan from './Ramanujan';
 import Jobs from './Jobs';
+import Contests from './Contests';
 
 function ScrollManager() {
   const { pathname, hash, key } = useLocation();
@@ -529,6 +530,7 @@ export default function App() {
         <Route path="/about/" element={<About />} />
         {/* Private/unlisted: no nav or footer link anywhere — direct link only. */}
         <Route path="/jobs/" element={<Jobs />} />
+        <Route path="/contests/" element={<Contests />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Layout>

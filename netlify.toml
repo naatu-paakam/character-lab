@@ -22,9 +22,14 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
-# Private jobs board: belt-and-braces noindex at the HTTP layer too.
+# Private jobs/contests boards: belt-and-braces noindex at the HTTP layer too.
 [[headers]]
   for = "/jobs/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/contests/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
