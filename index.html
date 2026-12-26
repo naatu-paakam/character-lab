@@ -15,7 +15,7 @@
   <body>
     <div id="root"></div>
     <!-- Static copy so Netlify detects the form at deploy time; the live form is on /upcoming/. -->
-    <form name="character-lab-pick" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+    <form name="character-lab-pick" method="POST" action="/upcoming/sent/" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
       <input type="hidden" name="form-name" value="character-lab-pick" />
       <input name="bot-field" />
       <input name="favourite-figure" />

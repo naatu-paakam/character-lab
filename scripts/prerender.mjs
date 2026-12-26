@@ -90,7 +90,7 @@ ${cssTag}
 <p>${esc(description)}</p>
 <p><a href="/">Home</a> · <a href="/modern-india/">Modern India</a> · <a href="/myth/">Myth archive</a> · <a href="/challenge/">Challenge</a></p>
 </main></div>
-<form name="character-lab-pick" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+<form name="character-lab-pick" method="POST" action="/upcoming/sent/" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
 <input type="hidden" name="form-name" value="character-lab-pick" /><input name="bot-field" />
 <input name="favourite-figure" /><input name="swap-suggestion" /><textarea name="message"></textarea>
 </form>
