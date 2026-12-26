@@ -389,10 +389,16 @@ function Challenge() {
 
 function Upcoming() {
   const proposed = modernFigures.filter((f) => f.status === 'proposed');
+  const sent = new URLSearchParams(window.location.search).get('sent') === '1';
   return (
     <main className="mx-auto max-w-6xl px-5 py-10">
       <p className="kicker">Modern India: Science &amp; Research · Roster</p>
       <h1 className="mt-2 text-5xl font-bold md:text-6xl">Upcoming figures</h1>
+      {sent && (
+        <p role="status" className="mt-6 rounded-2xl border border-line bg-cream px-5 py-4 text-lg font-bold">
+          Pick sent — thank you. It is in the lab notebook now.
+        </p>
+      )}
       <p className="mt-4 max-w-3xl text-xl leading-relaxed">
         Current phase: Modern India — Science & Research. Ramanujan is live; these seven are proposed next, each with one unforgettable object and one visual system. Indian Film is the next phase after this one. Hemanth gets a say: favourite first, swaps welcome.
       </p>

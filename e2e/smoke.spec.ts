@@ -50,8 +50,9 @@ test('modern India archive filters by motif', async ({ page }) => {
 });
 
 test('upcoming page has roster and Netlify pick form', async ({ page }) => {
-  await page.goto('/upcoming/');
+  await page.goto('/upcoming/?sent=1');
   await expect(page.getByRole('heading', { name: 'Upcoming figures' })).toBeVisible();
+  await expect(page.getByText(/Pick sent/)).toBeVisible();
   await expect(page.getByText(/Meghnad Saha/).first()).toBeVisible();
   await expect(page.getByText(/Indian Film is the next phase/)).toBeVisible();
   const form = page.locator('form[name="character-lab-pick"]:not([hidden])');
