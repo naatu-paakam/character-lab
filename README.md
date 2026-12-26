@@ -52,10 +52,10 @@ npm run check:secrets
 1. Push to GitHub (`naatu-paakam/character-lab`).
 2. In Netlify: **Add new site → Import an existing project**, pick the repo.
    `netlify.toml` already sets build command `npm run build` and publish `dist`.
-3. Optional: set `SITE_URL` (e.g. `https://character-lab-hemanth.netlify.app` or a
+3. Optional: set `SITE_URL` (e.g. `https://characterlab.net` or a
    custom domain) in Site config → Environment variables so canonical/OG/
    sitemap URLs use the real origin. Defaults to
-   `https://character-lab-hemanth.netlify.app`.
+   `https://characterlab.net`.
 4. Netlify Forms: the `character-lab-pick` form is detected from the static
    hidden copy in `index.html`; submissions appear under **Forms** in Netlify.
    Enable email notifications there if wanted.

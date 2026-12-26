@@ -19,7 +19,7 @@ const scriptTag = scriptMatch ? `<script type="module" src="${scriptMatch[1]}"><
 const cssTag = cssMatch ? `<link rel="stylesheet" href="${cssMatch[1]}" />` : '';
 
 // Canonical origin: set SITE_URL in Netlify once the domain is known.
-const SITE = (process.env.SITE_URL || 'https://character-lab-hemanth.netlify.app').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || 'https://characterlab.net').replace(/\/$/, '');
 const OG_IMAGE = `${SITE}/images/ramanujan/character-design.webp`;
 
 const esc = (s) => String(s ?? '')
