@@ -1,7 +1,23 @@
-import { useMemo, useState } from 'react';
-import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { alternates, modernFigures, mythFigures, type Figure } from './data';
 import Ramanujan from './Ramanujan';
+
+function ScrollManager() {
+  const { pathname, hash, key } = useLocation();
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+    if (hash) {
+      const id = decodeURIComponent(hash.slice(1));
+      requestAnimationFrame(() => {
+        document.getElementById(id)?.scrollIntoView({ block: 'start' });
+      });
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    }
+  }, [pathname, hash, key]);
+  return null;
+}
 
 function Layout({ children }: { children: React.ReactNode }) {
   const nav = [
@@ -10,6 +26,7 @@ function Layout({ children }: { children: React.ReactNode }) {
   ] as const;
   return (
     <div className="min-h-screen">
+      <ScrollManager />
       <header className="sticky top-0 z-10 border-b border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4">
           <Link to="/" className="font-sans text-lg font-bold tracking-[0.14em] text-ink no-underline">CHARACTER LAB</Link>
@@ -204,7 +221,7 @@ function Home() {
       </section>
 
       {/* Myth roster / select screen */}
-      <section id="roster" className="mt-12 scroll-mt-24">
+      <section id="roster" className="mt-12 scroll-mt-0">
         <p className="kicker">Phase 1 · Select your character</p>
         <h2 className="mt-1 text-4xl font-bold">The Myth roster</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -70,3 +70,24 @@ test('challenge and about pages render', async ({ page }) => {
   await expect(page.getByText(/public portfolio built for Hemanth to own/)).toBeVisible();
   await expect(page.getByText(/AI-assisted studies/)).toBeVisible();
 });
+
+
+test('mobile navigation lands at top of page and section', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.evaluate(() => window.scrollTo(0, 2500));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(1000);
+  await page.getByRole('link', { name: 'Modern India', exact: true }).click();
+  await expect(page.getByRole('heading', { name: /Modern India/ })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
+  await page.evaluate(() => window.scrollTo(0, 2000));
+  await page.getByRole('link', { name: 'Home', exact: true }).click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
+  await page.getByRole('link', { name: 'Browse roster' }).click();
+  await expect.poll(async () => page.evaluate(() => {
+    const el = document.getElementById('roster');
+    const header = document.querySelector('header');
+    if (!el || !header) return 9999;
+    return Math.abs(el.getBoundingClientRect().top - header.getBoundingClientRect().height);
+  })).toBeLessThan(60);
+});
