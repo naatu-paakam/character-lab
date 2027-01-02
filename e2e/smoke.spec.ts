@@ -96,7 +96,7 @@ test('private contests board renders contests only', async ({ page }) => {
   await expect(page.getByRole('heading', { name: /Art contests\./ })).toBeVisible();
   await expect(page.getByText(/Private board/)).toBeVisible();
   await expect(page.getByRole('heading', { name: /Contests & open calls/ })).toBeVisible();
-  await expect(page.getByRole('heading', { name: /TCG National/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Post Wave Prize/ })).toBeVisible();
   await expect(page.getByText(/World Illustration Awards 2027/)).toBeVisible();
   // No job leads here, just the private cross-link back.
   await expect(page.getByText(/Walt Disney Animation Studios/)).toHaveCount(0);
